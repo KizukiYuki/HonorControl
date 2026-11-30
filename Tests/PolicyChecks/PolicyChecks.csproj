@@ -7,6 +7,7 @@
     <Compile Include="../../Shared/SceneCatalog.cs" Link="SceneCatalog.cs" />
     <Compile Include="../../Shared/PlatformProfile.cs" Link="PlatformProfile.cs" />
     <Compile Include="../../Shared/FanProfile.cs" Link="FanProfile.cs" />
+    <Compile Include="../../Shared/MicScene.cs" Link="MicScene.cs" />
     <EmbeddedResource Include="../../App/Assets/DarwinAScenes.tsv" LogicalName="DarwinAScenes.tsv" />
   </ItemGroup>
   <ItemGroup>

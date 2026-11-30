@@ -16,14 +16,14 @@ Independent WinUI 3 device controls for **HONOR MagicBook Pro 16 DRA-XX / BIOS 1
 - Automatic performance retains a recognized game across focus changes, with a 45-second grace period when processes disappear. Successful manual changes disable automatic mode.
 - OS Turbo coordinates Windows EPP, Intel DTT PL1 requests, EPO, fan tables and NVIDIA offsets. Process scheduling provides HighQoS / EcoQoS and selected game affinity rules. Changes have recovery journals.
 - Discrete-GPU power policy, charging thresholds, internal refresh rate selection, hardware gamut LUT plus ICC, SDR display effects and cyclic brightness.
-- Histen speaker / headphone spatial audio presets and Fortemedia single-person, group and ambient microphone pickup.
+- Histen speaker / headphone spatial audio presets and single-person, group and ambient microphone pickup (Fortemedia on DRA-XX, the Realtek Audio Universal Service on DRB-P; available modes depend on the array driver).
 - Fn+P, Fn+R, saved F1–F12 defaults, customizable alternative shortcuts and function-specific notifications. Brightness and volume remain with Windows.
 - Outbound DSCP priorities, background upload limits, saved WLAN selection / reconnection and an internal parallel downloader.
 - Program Files installation, sign-in startup, tray operation, background recovery, tutorial, changelog and About page.
 
 ## Install
 
-Download `HonorControl-0.16.0-Setup-x64.exe` from [Releases](https://github.com/wzk112/HonorControl/releases), double-click it and approve UAC once. The installer handles files, the Start menu and sign-in tasks. No manual PowerShell step is required.
+Download `HonorControl-0.16.5-Setup-x64.exe` from [Releases](https://github.com/wzk112/HonorControl/releases), double-click it and approve UAC once. The installer handles files, the Start menu and sign-in tasks. No manual PowerShell step is required.
 
 The target is `C:\Program Files\HonorControl` with two sign-in tasks, `HonorControl.Agent` and `HonorControl.UI`. Start from the Start menu. Closing the window keeps the tray active. Exiting from the tray pauses until next sign-in or manual launch. Upgrades preserve preferences.
 
@@ -41,7 +41,7 @@ There are 476 game-category executable rules, including multiple processes for s
 
 Automatic performance, process scheduling and OS Turbo start disabled on a fresh install. HUNTER retains firmware power control and the selected fan preset; scene EPP pauses in HUNTER as expected.
 
-OEM fixed 2200 MHz integrated-GPU clocks, 1% / 10% background CPU hard quotas and game configuration editing are not implemented. The Intel driver reports its GPU frequency domain cannot be controlled. This is not a complete reproduction of all OEM policies. Twenty-eight AC DTT policies, both NVIDIA offset presets and recovery, and all three microphone RPC modes were verified on DRA-XX. On DRB-P the ODV5 / ODV8 / fan-selector writes and read-back, the ACPI DTT path, and RTX 5060 NVML offset set / restore were probed and verified. Battery policies have not each been tested unplugged. Headphone listening, multi-path aggregation and latency benefits are not fully tested.
+OEM fixed 2200 MHz integrated-GPU clocks, 1% / 10% background CPU hard quotas and game configuration editing are not implemented. The Intel driver reports its GPU frequency domain cannot be controlled. This is not a complete reproduction of all OEM policies. Twenty-eight AC DTT policies, both NVIDIA offset presets and recovery, and all three microphone RPC modes were verified on DRA-XX. On DRB-P the ODV5 / ODV8 / fan-selector writes and read-back, the ACPI DTT path, and RTX 5060 NVML offset set / restore were probed and verified. DRB-P pickup modes are read through the Realtek audio service; the tested array driver accepts only the single-person scene, so group / ambient selections are rejected by the driver with an explicit reason. Battery policies have not each been tested unplugged. Headphone listening, multi-path aggregation and latency benefits are not fully tested.
 
 Color supports the calibrated internal panel in SDR. HDR, automatic color management, direct discrete-GPU display output and external multi-display color are not fully validated. Audio needs the corresponding installed driver and endpoint. DSCP handling depends on the router and network. WLAN respects Windows privacy permissions. Phone collaboration and browser download interception are excluded.
 

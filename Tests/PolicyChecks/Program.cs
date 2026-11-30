@@ -143,7 +143,13 @@ using var stop = new CancellationTokenSource(300);
 try { await performance.RunAsync(stop.Token); } catch (OperationCanceledException) { }
 Require(mode == 3 && fan == 5 && !File.Exists(Path.Combine(RuntimeIdentity.UserState, "auto-performance-restore.json")), "Interrupted automatic performance recovery failed.");
 await performance.ApplyManualAsync("firmware-smart");
-Console.WriteLine(JsonSerializer.Serialize(new { Verified = true, GpuIdleDelay = true, GpuRestored = true, HunterGuard = true, PerformanceSelection = true, PerformanceRestored = true, Operations = operations }));
+Require(MicScene.TryCommand("mic-single", out int micSingle) && micSingle == MicScene.Single, "Single-person pickup mapping failed.");
+Require(MicScene.TryCommand("mic-group", out int micGroup) && micGroup == MicScene.Group, "Group pickup mapping failed.");
+Require(MicScene.TryCommand("mic-ambient", out int micAmbient) && micAmbient == MicScene.Ambient, "Ambient pickup mapping failed.");
+Require(!MicScene.TryCommand("mic-noise-off", out _), "An unknown pickup command was accepted.");
+Require(MicScene.IsWritable(MicScene.Single) && MicScene.IsWritable(MicScene.Group) && MicScene.IsWritable(MicScene.Ambient) && !MicScene.IsWritable(MicScene.NoiseReductionOff), "Pickup mode writability is wrong.");
+Require(MicScene.SceneKey(MicScene.Single) == "Individual" && MicScene.SceneKey(MicScene.Group) == "Multiplayer" && MicScene.SceneKey(MicScene.Ambient) == "ByPass" && MicScene.SceneKey(MicScene.NoiseReductionOff) == "CloseNoiseReduction" && MicScene.SceneKey(0) == "", "Pickup scene keys changed.");
+Console.WriteLine(JsonSerializer.Serialize(new { Verified = true, GpuIdleDelay = true, GpuRestored = true, HunterGuard = true, PerformanceSelection = true, PerformanceRestored = true, PickupScenes = true, Operations = operations }));
 
 namespace HonorControl.Shared
 {

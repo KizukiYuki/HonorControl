@@ -7,7 +7,7 @@ namespace HonorControl;
 
 public sealed partial class MainWindow
 {
-    internal const string Version = "0.16.0";
+    internal const string Version = "0.16.5";
     private bool _guideOpen;
     private static string WelcomeRecord => Path.Combine(AppPaths.UserState, "welcome-version.txt");
 
@@ -58,7 +58,7 @@ public sealed partial class MainWindow
                 (L.T("自动性能如何工作"), L.T("开启「自动性能模式」后，识别到游戏进程就选择供电允许的最高模式。切到桌面不降档；进程消失后保留 45 秒，再等待场景稳定。创作场景选高能，其他选智能。手动切换成功后自动开关关闭，受限切换保留原设置并提示原因。")),
                 (L.T("进程调度与 OS Turbo"), L.T("「进程调度」控制进程 HighQoS、EcoQoS 和少量游戏核心分配；可选择前后台程序，或开启自动识别。「OS Turbo 场景调度」控制 EPP、DTT、风扇表与显卡频偏。HUNTER 下 EPP 暂停，功耗和风扇交给固件。三个开关可分别使用。")),
                 (L.T("色彩与刷新率"), L.T("在「显示与色彩」选择原生、sRGB 或 P3，同时更新硬件 LUT 和 ICC。仅改 ICC 不会改变全屏输出色域。安装器可自动导入匹配的本机原厂校准，当前已验证内屏 SDR。刷新率下拉框直接选目标值；Fn+R 则循环支持的刷新率。")),
-                (L.T("音效与麦克风"), L.T("在「音频」分别选择外放、耳机音效与麦克风拾音。空间音频依赖 Histen，单人、多人、环境音依赖 Fortemedia 服务和阵列驱动。拾音模式不等于麦克风静音；静音功能键和指示灯单独工作。")),
+                (L.T("音效与麦克风"), L.T("在「音频」分别选择外放、耳机音效与麦克风拾音。空间音频依赖 Histen；拾音模式在 DRA-XX 使用 Fortemedia 服务，在 DRB-P 使用 Realtek 音频服务，可用档位取决于阵列驱动。拾音模式不等于麦克风静音；静音功能键和指示灯单独工作。")),
                 (L.T("显卡与充电"), L.T("自动显卡策略插电保留双显卡，电池供电时等独显空闲 30 秒再尝试关闭，占用期间等待。强制集显可能中断独显任务。家用、办公、差旅分别设置充电起止阈值；达到停止阈值后不会强制放电。")),
                 (L.T("网络功能"), L.T("场景网络规则只影响出站优先标记和已识别下载器的后台上传，效果取决于网络设备。WLAN 只连接已有凭据的网络，游戏与会议期间暂停弱网切换。不提供浏览器下载接管或手机协同。")),
                 (L.T("常驻与快捷键"), L.T("关闭窗口后继续托盘常驻。Fn+P 切换固件模式，Fn+R 切换内屏刷新率；F1–F12 默认行为在设置页选择，备用组合键可自定义。亮度、音量不显示本应用浮窗。右键托盘退出可暂停本次登录会话。")),

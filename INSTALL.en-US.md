@@ -1,6 +1,6 @@
 # Installation and migration
 
-Honor Control 0.16.0 targets Windows x64 on HONOR MagicBook Pro 16 DRA-XX (BIOS 1.13) and DRB-P (BIOS 3.04). Firmware writes, scene DTT and GPU offsets are guarded per model and BIOS. Install under your usual signed-in administrator account, rather than entering another account's credentials.
+Honor Control 0.16.5 targets Windows x64 on HONOR MagicBook Pro 16 DRA-XX (BIOS 1.13) and DRB-P (BIOS 3.04). Firmware writes, scene DTT and GPU offsets are guarded per model and BIOS. Install under your usual signed-in administrator account, rather than entering another account's credentials.
 
 ## Calibration
 
@@ -18,7 +18,7 @@ The tool checks file structure and LUT values; it cannot establish whether the d
 
 ## Install or upgrade
 
-Download HonorControl-0.16.0-Setup-x64.exe from Releases. Double-click, approve UAC and choose Install. The setup handles Program Files, Start menu and the HonorControl.UI / HonorControl.Agent sign-in tasks. There is no manual PowerShell step. Use your usual signed-in administrator account.
+Download HonorControl-0.16.5-Setup-x64.exe from Releases. Double-click, approve UAC and choose Install. The setup handles Program Files, Start menu and the HonorControl.UI / HonorControl.Agent sign-in tasks. There is no manual PowerShell step. Use your usual signed-in administrator account.
 
 Open from Start. The tutorial includes usage steps, specific OEM service names and live service detection. Change Chinese / English in About and restart the UI. Upgrades preserve preferences and calibration. Uninstall through Windows Installed apps. Personal data and drivers are retained; calibration is cached in LocalAppData\HonorControl\Calibration and reused on reinstall. Developers can still use Install.ps1 for extracted build output.
 ## Remove OEM software
@@ -46,7 +46,7 @@ Targets exact HONOR application folders, software services / tasks / startup ref
 | Intel graphics and matching ICC / LUT | Color |
 | NVIDIA display driver | Discrete GPU control and offsets |
 | Histen / Honor audio APO, Awinic and calibration | Audio effects |
-| Fortemedia APO and FMAPOService | Microphone pickup |
+| Fortemedia APO / FMAPOService on DRA-XX; Realtek Audio Universal Service on DRB-P | Microphone pickup (available modes depend on the array driver) |
 | Realtek, Intel Smart Sound and audio services | Audio endpoints |
 | Camera, HID, network and device drivers | Physical devices |
 
@@ -54,7 +54,7 @@ An HONOR vendor name in a driver is not sufficient reason to delete it. ProgramD
 
 ## Check and recover
 
-After sign-in, check tray / hardware connection, modes and HUNTER level, Fn+P / Fn+R notifications, touchpad / microphone behavior and audio. Color needs both hardware LUT and ICC association.
+After sign-in, check tray / hardware connection, modes and HUNTER level, Fn+P / Fn+R notifications, touchpad / microphone behavior and audio. Pickup modes use Fortemedia on DRA-XX and the Realtek audio service on DRB-P; modes the driver does not provide report the exact reason. Color needs both hardware LUT and ICC association.
 
 Automatic performance, process QoS and OS Turbo are separate switches. A recognized game retains the highest available mode while its process runs. The 45-second grace period starts when recognized processes disappear. Stabilization and minimum switch intervals also apply.
 

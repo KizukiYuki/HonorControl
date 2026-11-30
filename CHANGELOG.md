@@ -1,5 +1,16 @@
 # Changelog / 更新记录
 
+## 0.16.5
+
+- 麦克风拾音模式完成 DRB-P 适配：音频页在 DRB-P 通过 Realtek 音频服务（`RtkAudUService`）读取并切换单人、多人与周围环境音档位，DRA-XX 继续使用 Fortemedia RPC。两种路径共用 `2 / 3 / 19` 档位值，界面与读回保持一致。
+- 内置麦克风阵列的选择改为优先默认通信录音端点，再回退到其他启用的 Realtek 阵列端点；没有 Fortemedia 组件的机型不再显示“未找到唯一的 Fortemedia 内置麦克风阵列”。
+- 驱动拒绝档位时返回具体原因：已实测的 DRB-P Realtek 阵列驱动只接受单人档位，多人 / 周围环境音会提示“当前 Realtek 音频驱动未提供所选的拾音模式”，而不是笼统的读取失败。
+- 新增拾音档位映射单测；版本号更新为 0.16.5。
+- Microphone pickup modes now support DRB-P: the audio page reads and switches single-person, group and ambient modes through the Realtek Audio Universal Service, while DRA-XX keeps the Fortemedia RPC path. Both paths share the `2 / 3 / 19` scene values, so the UI and readback stay consistent.
+- Internal microphone selection now prefers the default communications capture endpoint and falls back to other active Realtek array endpoints; machines without Fortemedia no longer report that a unique Fortemedia array was not found.
+- Rejected modes report the actual driver result: the tested DRB-P Realtek array driver accepts only the single-person scene, so group and ambient selections now report that the installed Realtek audio driver does not provide the selected pickup mode instead of a generic read failure.
+- Added unit checks for the pickup-mode mapping; version bumped to 0.16.5.
+
 ## 0.16.0
 
 - 为 DRB-P（Core Ultra 5 225H / RTX 5060 Laptop GPU）开放 DTT 场景写入：按本机固件探测确认 ODV5（PL1 请求）、ODV8（EPO）与风扇选择器写入及读回一致，ACPI `SODP` 通道把 ODV5 写入 EC `DVP5`，与 DRA-XX 同一接口。
