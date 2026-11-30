@@ -2,7 +2,7 @@
 
 [English](README.en-US.md) · [下载](https://github.com/wzk112/HonorControl/releases) · [安装与迁移](INSTALL.zh-CN.md) · [更新记录](CHANGELOG.md)
 
-面向 HONOR MagicBook Pro 16 **DRA-XX / BIOS 1.13** 的独立 WinUI 3 设备控制工具。无需运行荣耀电脑管家。支持简体中文和 English。
+面向 HONOR MagicBook Pro 16 **DRA-XX / BIOS 1.13** 与 **DRB-P / BIOS 3.04** 的独立 WinUI 3 设备控制工具。无需运行荣耀电脑管家。支持简体中文和 English。
 
 **源码公开，仅限非商业个人使用与研究。禁止商用。** 采用 [Honor Control Personal Research License 1.0](LICENSE)，该限制不属于 OSI 定义的开源许可。非荣耀官方产品。
 
@@ -29,11 +29,11 @@
 
 ## 安装
 
-在 [Releases](https://github.com/wzk112/HonorControl/releases) 下载 `HonorControl-0.14.5-Setup-x64.exe`，双击并授权一次 UAC。安装器完成文件复制、开始菜单和登录启动注册，无需手动运行 PowerShell。
+在 [Releases](https://github.com/wzk112/HonorControl/releases) 下载 `HonorControl-0.15.0-Setup-x64.exe`，双击并授权一次 UAC。安装器完成文件复制、开始菜单和登录启动注册，无需手动运行 PowerShell。
 
 安装到 `C:\Program Files\HonorControl`，注册 `HonorControl.Agent` 和 `HonorControl.UI` 两项登录任务。从开始菜单打开，首次前台打开显示使用说明。关闭窗口后托盘继续运行，右键托盘退出可暂停当前登录会话。升级保留个人设置。
 
-安装器可从 DRA-XX 的 Windows 色彩目录导入本机原厂 ICC 和 LUT。自动导入要求检测到已验证的 TMA2024 内屏及与本机序列号匹配的完整文件。缺少文件或更换过内屏时，使用 `Import-Calibration.ps1` 导入对应物理面板的备份。公共包不包含原厂 DLL、驱动或校准数据。详见[安装指南](INSTALL.zh-CN.md)。
+安装器可从 DRA-XX / DRB-P 的 Windows 色彩目录导入本机原厂 ICC 和 LUT。自动导入要求检测到已验证的 TMA2024 内屏及与本机序列号匹配的完整文件。缺少文件或更换过内屏时，使用 `Import-Calibration.ps1` 导入对应物理面板的备份。公共包不包含原厂 DLL、驱动或校准数据。详见[安装指南](INSTALL.zh-CN.md)。
 
 荣耀电脑管家、独立 OSD、HUNTERCAMP、Magic 视界及 YOYO 等软件后台可卸载。**保留 Intel / NVIDIA / Realtek / Fortemedia / Histen / ACPI 等硬件驱动、音频服务和校准目录。** 清理脚本默认只列计划，显式传入 `-Apply` 才执行，报告写入本机。
 
@@ -45,12 +45,12 @@
 
 ## 支持与限制
 
-- 固件写入限定 DRA-XX / BIOS 1.13。已验证配置为 Core Ultra 5 125H / RTX 4060，其他 CPU、BIOS 和机型未获验证。
-- 同型号不同配置按功能区分。DTT 场景写入限 125H；NVIDIA 频偏限 RTX 4060 Laptop GPU；部分游戏核心规则含 125H、155H。固件模式等通用入口按型号与 BIOS 检查，不能据此保证其他配置完整兼容。其他型号即使同为 125H / 4060 也不在适配范围。
+- 固件写入限定 DRA-XX / BIOS 1.13 与 DRB-P / BIOS 3.04，需按机型与各自 BIOS 分别检查后开放。DRA-XX 已验证配置为 Core Ultra 5 125H / RTX 4060；DRB-P 已加入平台适配，配置为 Core Ultra 5 225H / RTX 5060 Laptop GPU。其他 CPU、BIOS 和机型未获验证。
+- 同型号不同配置按功能区分。DTT 场景写入限已验证的 125H；NVIDIA 频偏限 RTX 4060 Laptop GPU；DRB-P 的 225H / 5060 配置不启用这两项。部分游戏核心规则含 125H、155H。性能模式、风扇档位、充电阈值、Fn 默认行为、触摸板状态、麦克风指示灯、固件显卡切换、Histen 音效与色彩入口按“机型 + 各自 BIOS”检查后开放，不能据此保证其他配置完整兼容。其他型号即使同为 125H / 4060 也不在适配范围。
 - 高能需要插电且电量至少 20%；HUNTER 需要圆口电源或至少 135 W PD；第 4、5 档需要支持的 200 W 电源。固件保留最终控制权。
 - 自动性能、进程调度及 OS Turbo 默认关闭，升级保留设置。HUNTER 使用固件功耗与所选风扇预设，场景 EPP 在该模式暂停属于预期行为。
 - 尚未实现原厂核显 2200 MHz 锁频、后台进程 1% / 10% CPU 硬配额及游戏配置文件修改。Intel 接口报告本机核显频率不可控，未绕过驱动声明强写。不能声称完全复刻所有原厂性能策略。
-- 28 条插电 DTT 策略、两组 NVIDIA 频偏与恢复、三档麦克风 RPC 读回已在本机验证。电池策略未逐条拔电验证；耳机听感、多链路叠加和延迟收益未完成实测。
+- 28 条插电 DTT 策略、两组 NVIDIA 频偏与恢复、三档麦克风 RPC 读回已在 DRA-XX 本机验证；DRB-P 未验证 DTT 场景写入与 NVIDIA 频偏。电池策略未逐条拔电验证；耳机听感、多链路叠加和延迟收益未完成实测。
 - 色彩适配当前内屏 SDR。HDR、自动色彩管理、独显直连和外接多屏未全面验证。音效依赖相应驱动与端点支持。
 - DSCP 是否被采纳取决于路由器与网络。WLAN 信息访问受 Windows 隐私权限限制。手机协同和浏览器下载接管不在当前范围。
 

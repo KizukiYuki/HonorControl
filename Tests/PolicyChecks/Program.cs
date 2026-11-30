@@ -22,6 +22,33 @@ Task<JsonElement> Hardware(string command)
 }
 void Require(bool condition, string message) { if (!condition) throw new Exception(message); }
 
+var dra = PlatformProfile.Identify("DRA-XX", "1.13");
+Require(dra.Supported() && dra.ModelSupported() && dra.BiosAccepted(), "DRA-XX BIOS 1.13 should be supported.");
+Require(!PlatformProfile.Identify("DRA-XX", "1.14").Supported(), "An unverified DRA-XX BIOS was accepted.");
+Require(PlatformProfile.Identify("drb-p", "3.04").Supported(), "DRB-P BIOS 3.04 should be supported case-insensitively.");
+Require(!PlatformProfile.Identify("DRB-P", "1.13").Supported(), "A BIOS from another model was accepted.");
+var unverified = PlatformProfile.Identify("OTHER", "3.04");
+Require(!unverified.ModelSupported() && !unverified.Supported(), "An unverified model was accepted.");
+Require(!PlatformProfile.Identify("", "").ModelSupported(), "An empty identity was accepted.");
+Require(PlatformProfile.HwmiInstanceOrdinal(@"ACPI\PNP0C14\HWMI_0") == 0, "HWMI_0 should be the primary method block.");
+Require(PlatformProfile.HwmiInstanceOrdinal(@"ACPI\PNP0C14\HWMI") == 0, "A bare HWMI instance should rank as the primary block.");
+Require(PlatformProfile.HwmiInstanceOrdinal(@"ACPI\PNP0C14\HWMI_12") == 12, "A numbered HWMI method block should keep its ordinal.");
+Require(PlatformProfile.HwmiInstanceOrdinal(@"ACPI\PNP0C14\HWMI_1") < PlatformProfile.HwmiInstanceOrdinal(@"ACPI\PNP0C14\HWMI_2"), "HWMI method blocks should rank by ordinal.");
+Require(PlatformProfile.HwmiInstanceOrdinal(@"ACPI\PNP0C14\DSarDev_0") == int.MaxValue, "A non-HWMI ACPI WMI block must not be selected.");
+Require(!PlatformProfile.IsHwmiInstance(""), "An empty instance name must be rejected.");
+var fanMap = FanProfile.Parse(new[] { "version=1", "probed=1", "1=161", "2=162", "3=163", "4=164", "5=160" });
+Require(FanProfile.IsUsable(fanMap), "A complete learned fan map should be usable.");
+Require(FanProfile.LevelForSelector(163, fanMap) == 3, "A learned fan readback value should map back to its level.");
+Require(FanProfile.ExpectedReadback(4, fanMap) == 164, "A learned fan level should use its readback value.");
+Require(FanProfile.LevelForSelector(0xAB, new FanMap()) == 2, "Without a learned map the legacy selector mapping must stay unchanged.");
+Require(FanProfile.ExpectedReadback(2, new FanMap()) == 0xAB, "Without a learned map the selector byte is the expected readback.");
+Require(FanProfile.SelectorForLevel(5) == 0xA0 && FanProfile.SelectorForLevel(0) == 0, "Fan selector ordering must stay compatible.");
+Require(FanProfile.Parse(FanProfile.Serialize(fanMap)).Readback.Count == 5, "The fan map should round-trip through the persisted format.");
+Require(!FanProfile.IsUsable(FanProfile.Parse(new[] { "probed=1", "1=5", "2=5" })), "Duplicate fan readback values must not be treated as usable.");
+Require(FanProfile.IsUsable(FanProfile.Parse(new[] { "probed=1", "1=161", "2=162", "3=163" })), "A map for the levels supported by the current power supply should be usable.");
+Require(FanProfile.Serialize(new FanMap())[0] == "version=" + FanProfile.MapVersion, "The persisted fan map should carry the current map version.");
+Console.WriteLine("Platform profiles: DRA-XX/1.13 and DRB-P/3.04 accepted; other model or BIOS rejected.");
+
 Directory.CreateDirectory(RuntimeIdentity.UserState);
 if (args is ["manual-performance"])
 {

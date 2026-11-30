@@ -18,7 +18,7 @@
         <NavigationViewItem x:Uid="Text006" Content="关于" Tag="about"><NavigationViewItem.Icon><SymbolIcon Symbol="Help"/></NavigationViewItem.Icon></NavigationViewItem>
       </NavigationView.MenuItems>
       <NavigationView.PaneFooter>
-        <StackPanel Margin="20,0,16,22" Spacing="7"><TextBlock Text="MAGICBOOK PRO 16" FontSize="10" CharacterSpacing="110" Foreground="{ThemeResource MutedBrush}"/><TextBlock Text="DRA-XX · BIOS 1.13" FontSize="12"/></StackPanel>
+        <StackPanel Margin="20,0,16,22" Spacing="7"><TextBlock Text="MAGICBOOK PRO 16" FontSize="10" CharacterSpacing="110" Foreground="{ThemeResource MutedBrush}"/><TextBlock x:Name="DeviceBadgeText" Text="DRA-XX · BIOS 1.13" FontSize="12"/></StackPanel>
       </NavigationView.PaneFooter>
       <Grid Margin="30,18,30,22">
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
@@ -238,12 +238,12 @@
               </Border>
               <Border Style="{StaticResource CardStyle}"><Grid ColumnSpacing="18"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel Spacing="6"><TextBlock x:Uid="Text187" Text="色彩配置文件" Style="{StaticResource SectionLabel}"/><TextBlock x:Uid="Text188" Text="安装原生、sRGB 和 P3 的 ICC 文件，供 Windows 色彩管理使用。" Style="{StaticResource CaptionLabel}"/></StackPanel><Button x:Uid="Text189" Grid.Column="1" Content="安装 / 检查 ICC" Click="InstallProfiles_Click" VerticalAlignment="Center"/></Grid></Border>
               <Border Style="{StaticResource CardStyle}"><Grid><StackPanel Spacing="6"><TextBlock x:Uid="Text190" Text="应用主题" Style="{StaticResource SectionLabel}"/></StackPanel><ComboBox x:Name="ThemePicker" HorizontalAlignment="Right" Width="150" SelectedIndex="2" SelectionChanged="Theme_SelectionChanged"><ComboBoxItem x:Uid="Text191" Content="跟随系统"/><ComboBoxItem x:Uid="Text192" Content="浅色"/><ComboBoxItem x:Uid="Text193" Content="深色"/></ComboBox></Grid></Border>
-              <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="13"><TextBlock x:Uid="Text194" Text="设备与支持范围" Style="{StaticResource SectionLabel}"/><TextBlock Text="HONOR MagicBook Pro 16 · DRA-XX · BIOS 1.13" FontSize="16"/><TextBlock Text="Core Ultra 5 125H / GeForce RTX 4060" Style="{StaticResource CaptionLabel}"/><TextBlock x:Uid="Text195" Text="固件写入限定当前机型与 BIOS。色彩调整适用于当前内屏的 SDR 输出。" Style="{StaticResource CaptionLabel}"/></StackPanel></Border>
+              <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="13"><TextBlock x:Uid="Text194" Text="设备与支持范围" Style="{StaticResource SectionLabel}"/><TextBlock x:Name="DeviceProductText" Text="HONOR MagicBook Pro 16 · DRA-XX · BIOS 1.13" FontSize="16"/><TextBlock x:Name="DeviceConfigText" Text="Core Ultra 5 125H / GeForce RTX 4060" Style="{StaticResource CaptionLabel}"/><TextBlock x:Uid="Text195" Text="固件写入限定已验证机型与 BIOS（DRA-XX 1.13 / DRB-P 3.04）。色彩调整适用于当前内屏的 SDR 输出。" Style="{StaticResource CaptionLabel}"/></StackPanel></Border>
               <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="14"><Grid><TextBlock x:Uid="Text196" Text="最近操作" Style="{StaticResource SectionLabel}"/><Button x:Uid="Text197" Content="打开记录文件夹" HorizontalAlignment="Right" Click="OpenLogs_Click"/></Grid><ListView x:Name="ActivityList" SelectionMode="None" MaxHeight="230"/><TextBlock x:Name="FooterVersion" Text="Honor Control" Foreground="{ThemeResource MutedBrush}" FontSize="12"/></StackPanel></Border>
             </StackPanel>
             <StackPanel x:Name="AboutPage" Spacing="22" Visibility="Collapsed">
               <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="12">
-                <TextBlock x:Name="AboutVersion" Text="Honor Control 0.14.1" FontSize="28" FontWeight="SemiBold"/>
+                <TextBlock x:Name="AboutVersion" Text="Honor Control 0.15.0" FontSize="28" FontWeight="SemiBold"/>
                 <TextBlock x:Uid="Text198" Text="独立设备控制工具 · WinUI 3 · Windows x64" Style="{StaticResource CaptionLabel}"/>
                 <TextBlock x:Uid="Text199" Text="性能、显示、音频与键盘控制。无需运行荣耀电脑管家。" TextWrapping="Wrap"/>
                 <StackPanel Orientation="Horizontal" Spacing="10"><Button x:Uid="Text200" Content="GitHub 源码" Click="Repository_Click"/><Button x:Uid="Text201" Content="许可协议" Click="License_Click"/></StackPanel>
@@ -261,7 +261,7 @@
               </StackPanel></Border>
               <Border Style="{StaticResource CardStyle}"><StackPanel Spacing="10">
                 <TextBlock x:Uid="Text211" Text="支持范围" Style="{StaticResource SectionLabel}"/>
-                <TextBlock x:Uid="Text212" Text="已验证 DRA-XX / BIOS 1.13。色彩依赖本机校准数据，空间音频和拾音依赖已安装的音频驱动。" Style="{StaticResource CaptionLabel}"/>
+                <TextBlock x:Uid="Text212" Text="已验证 DRA-XX（BIOS 1.13）并适配 DRB-P（BIOS 3.04）。色彩依赖本机校准数据，空间音频和拾音依赖已安装的音频驱动。" Style="{StaticResource CaptionLabel}"/>
                 <TextBlock x:Uid="Text213" Text="未覆盖核显锁频、后台 CPU 硬配额及游戏配置修改；电池策略、多网络叠加、HDR 和外接多屏尚未全面验证。" Style="{StaticResource CaptionLabel}"/>
                 <TextBlock x:Uid="Text214" x:Name="AboutDataText" Text="应用日志与恢复记录只保存在本机的 LocalAppData\\HonorControl 目录。" Style="{StaticResource CaptionLabel}"/>
               </StackPanel></Border>

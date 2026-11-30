@@ -6,7 +6,8 @@ using System.Web.Script.Serialization;
 
 internal static class NvidiaBoost
 {
-    // NVML public clock-offset API, values in MHz. Only the two DRA-XX OEM presets are exposed.
+    // NVML public clock-offset API, values in MHz. Only the two OEM presets
+    // verified on the supported platform are exposed.
     [StructLayout(LayoutKind.Sequential)] private struct Offset { public uint Version,Type,Pstate; public int Value,Min,Max; }
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int Init();
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int Handle(uint index,out IntPtr device);

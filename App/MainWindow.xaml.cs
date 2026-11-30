@@ -178,7 +178,22 @@ public sealed partial class MainWindow : Window
         if (text.Contains("Display effects require SDR", StringComparison.Ordinal)) return L.T("显示效果仅支持 SDR。请先关闭 HDR 或 Windows 自动色彩管理。");
         if (text.Contains("AC power", StringComparison.OrdinalIgnoreCase)) return L.T("请连接电源，并确保电量至少为 20%。");
         if (text.Contains("single internal", StringComparison.OrdinalIgnoreCase)) return L.T("当前色彩功能只支持本机单内置屏布局，请先断开其他显示器。");
-        if (text.Contains("BIOS 1.13", StringComparison.OrdinalIgnoreCase)) return L.T("当前固件版本不在已验证范围；已停止写入。");
+        if (text.Contains("Writes are limited to the verified", StringComparison.OrdinalIgnoreCase)) return L.T("当前机型不在已验证的适配范围；已停止写入。");
+        if (text.Contains("Firmware writes are verified on", StringComparison.OrdinalIgnoreCase)) return L.T("当前 BIOS 不在已验证的适配范围；已停止写入。");
+        if (text.Contains("Scene DTT writes are verified", StringComparison.OrdinalIgnoreCase)) return L.T("DTT 场景写入仅在已验证的 Core Ultra 5 125H 配置上可用；当前 CPU 配置不启用。");
+        if (text.Contains("Clock presets are verified", StringComparison.OrdinalIgnoreCase)) return L.T("显卡频偏预设仅在已验证的 RTX 4060 Laptop GPU 上可用；当前显卡不启用。");
+        if (text.Contains("Fan-selector readback did not match", StringComparison.OrdinalIgnoreCase)) return L.T("风扇档位读回不一致；固件可能仍在使用其他档位。");
+        if (text.Contains("Select HUNTER mode before learning fan presets", StringComparison.OrdinalIgnoreCase)) return L.T("请先切换到 HUNTER 模式，再学习风扇档位。");
+        if (text.Contains("Select HUNTER mode before probing fan presets", StringComparison.OrdinalIgnoreCase)) return L.T("请先切换到 HUNTER 模式，再探测风扇档位。");
+        if (text.Contains("GPU hot-plug is unsupported", StringComparison.OrdinalIgnoreCase)) return L.T("当前配置不支持固件显卡热切换。");
+        if (text.Contains("No HONOR HWMI method instance was found", StringComparison.OrdinalIgnoreCase))
+        {
+            const string marker = "OemWMIMethod instances:";
+            int at = text.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+            string detail = at >= 0 ? text[(at + marker.Length)..].Trim() : "";
+            string message = L.T("未找到唯一的 HONOR HWMI 固件接口，固件控制不可用。");
+            return detail.Length > 0 && !detail.Equals("none", StringComparison.OrdinalIgnoreCase) ? message + " " + detail : message;
+        }
         if (text.Contains("Choose sRGB", StringComparison.OrdinalIgnoreCase)) return L.T("请先选择一次原生、sRGB 或 P3，再开启自动色彩恢复。");
         if (text.Contains("Install the bundled ICC", StringComparison.OrdinalIgnoreCase)) return L.T("系统中的 ICC 文件缺失。请到设置页点击“安装 / 检查 ICC”。");
         return L.T(text);

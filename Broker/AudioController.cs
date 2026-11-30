@@ -1,4 +1,5 @@
 using Microsoft.Win32;
+using HonorControl.Shared;
 
 namespace HonorControl;
 
@@ -20,9 +21,8 @@ internal sealed class AudioController
     {
         lock (_gate)
         {
-            using var bios = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS");
-            if (!string.Equals(bios?.GetValue("SystemProductName") as string, "DRA-XX", StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("音效写入仅在已验证的 DRA-XX 机型上可用。");
+            if (!PlatformProfile.Read().ModelSupported())
+                throw new InvalidOperationException("音效写入仅在已验证的 DRA-XX / DRB-P 机型上可用。");
             switch (command)
             {
                 case "speaker-spatial": SetMode(SpeakerKey, 11); break;

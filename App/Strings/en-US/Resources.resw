@@ -640,7 +640,7 @@
     <value>Device and compatibility</value>
   </data>
   <data name="Text195.Text" xml:space="preserve">
-    <value>Firmware writes are limited to the verified model and BIOS. Color adjustment supports SDR on the verified internal panel.</value>
+    <value>Firmware writes are limited to supported models and BIOS versions (DRA-XX 1.13 / DRB-P 3.04). Color adjustment supports SDR on the current internal panel.</value>
   </data>
   <data name="Text196.Text" xml:space="preserve">
     <value>Recent activity</value>
@@ -691,7 +691,7 @@
     <value>Supported configurations</value>
   </data>
   <data name="Text212.Text" xml:space="preserve">
-    <value>Verified on DRA-XX / BIOS 1.13. Color needs device calibration data. Spatial audio and pickup modes need the installed audio drivers.</value>
+    <value>Verified on DRA-XX (BIOS 1.13); DRB-P (BIOS 3.04) is adapted. Color needs device calibration data. Spatial audio and pickup modes need the installed audio drivers.</value>
   </data>
   <data name="Text213.Text" xml:space="preserve">
     <value>Integrated-GPU fixed clocks, background CPU hard quotas and game configuration editing are not implemented. Battery policies, multiple network paths, HDR and external displays are not fully validated.</value>

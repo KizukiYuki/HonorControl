@@ -7,7 +7,7 @@ namespace HonorControl;
 
 public sealed partial class MainWindow
 {
-    internal const string Version = "0.14.5";
+    internal const string Version = "0.15.0";
     private bool _guideOpen;
     private static string WelcomeRecord => Path.Combine(AppPaths.UserState, "welcome-version.txt");
 
@@ -19,6 +19,24 @@ public sealed partial class MainWindow
         AboutDataText.Text = L.T("日志与恢复记录保存在本机 LocalAppData\\HonorControl。") + Environment.NewLine +
             L.T("运行日志每份最多 2 MiB，每类最多 3 份，超过 14 天未更新的日志自动清理。偏好、恢复记录与校准备份保留。");
         LanguagePicker.SelectedIndex = L.English ? 1 : 0;
+        InitializeDeviceIdentity();
+    }
+
+    private void InitializeDeviceIdentity()
+    {
+        try
+        {
+            var platform = DeviceIdentity.Platform;
+            bool supported = platform.ModelSupported();
+            DeviceBadgeText.Text = platform.Model.Length > 0 && platform.Bios.Length > 0
+                ? $"{platform.Model} · BIOS {platform.Bios}"
+                : L.T("设备未识别");
+            string model = platform.Model.Length > 0 ? platform.Model : L.T("设备未识别");
+            string bios = platform.Bios.Length > 0 ? platform.Bios : L.T("未知");
+            DeviceProductText.Text = (supported ? platform.Profile.MarketingName : "HONOR") + " · " + model + " · BIOS " + bios;
+            DeviceConfigText.Text = DeviceIdentity.Configuration;
+        }
+        catch (Exception ex) { Log(Friendly(ex)); }
     }
 
     private async Task ShowStartupGuideAsync(bool force = false, bool changes = false)
@@ -56,14 +74,14 @@ public sealed partial class MainWindow
             }));
             tabs.Items.Add(GuideTab(L.T("更新记录"), new[]
             {
-                (Version, L.T("安装时自动检查并导入受支持内屏的本机原厂 ICC 和 LUT。安装完成页会显示校准结果。")),
+                (Version, L.T("将 DRB-P / BIOS 3.04 加入平台适配，固件控制按机型与 BIOS 检查并在界面显示当前设备。安装时仍自动检查并导入受支持内屏的本机原厂 ICC 和 LUT。")),
                 (L.T("游戏与自动性能"), L.T("补充 CS2、英雄联盟、PUBG、原神和星铁等主进程。游戏运行时保持性能模式，排除启动器和辅助进程误触发。游戏进程消失后保留 45 秒缓冲。")),
                 (L.T("音频与提示"), L.T("增加 Histen 外放、耳机空间音频及单人、多人、环境拾音模式。浮窗按功能使用图标，性能切换受限时显示原因。"))
             }));
             tabs.Items.Add(GuideTab(L.T("支持与须知"), new[]
             {
-                (L.T("已验证设备"), L.T("实机验证为 DRA-XX / BIOS 1.13 / 125H + RTX 4060。同型号其他配置按功能判断，未承诺整机完整兼容；相同 CPU、显卡的其他型号不适用。")),
-                (L.T("同型号不同配置"), L.T("固件控制按 DRA-XX 与 BIOS 1.13 检查，仍需其他配置实测。DTT 场景写入限 125H；NVIDIA 频偏限 RTX 4060 Laptop GPU；部分游戏核心规则含 125H 与 155H。色彩依赖对应物理面板，音频依赖实际驱动与端点。")),
+                (L.T("已验证设备"), L.T("实机验证为 DRA-XX / BIOS 1.13 / 125H + RTX 4060；DRB-P / BIOS 3.04 / 225H + RTX 5060 已加入平台适配。同型号其他配置按功能判断，未承诺整机完整兼容；相同 CPU、显卡的其他型号不适用。")),
+                (L.T("同型号不同配置"), L.T("固件控制按 DRA-XX 与 DRB-P 各自 BIOS 检查。DTT 场景写入限 125H；NVIDIA 频偏限 RTX 4060 Laptop GPU；DRB-P 的 225H / 5060 不启用这两项。部分游戏核心规则含 125H 与 155H。色彩依赖对应物理面板，音频依赖实际驱动与端点。")),
                 (L.T("功能范围"), L.T("性能与风扇、充电保护、Fn、刷新率、SDR 色彩、音频及场景调度。色彩需要本机校准文件；空间音频和拾音需要对应驱动与校准数据。")),
                 (L.T("已知限制"), L.T("未覆盖原厂核显锁频、后台 CPU 硬配额和游戏配置文件修改。电池策略、多网络叠加、HDR 与外接多屏未完成全面验证。手机协同不在当前范围。")),
                 (L.T("许可与记录"), L.T("源码仅供非商业个人研究使用。设备操作与恢复记录保存在本机，不上传日志。关于页可查看源码、许可、安装指南和更新记录。"))

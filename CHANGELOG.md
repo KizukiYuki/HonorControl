@@ -1,5 +1,18 @@
 # Changelog / 更新记录
 
+## 0.15.0
+
+- 将 HONOR MagicBook Pro 16 2025（DRB-P / BIOS 3.04）加入平台适配；固件模式、风扇、充电、Fn、触摸板、麦克风指示灯、显卡切换、Histen 音效与色彩入口按机型与 BIOS 检查开放。
+- 固件控制改按 SMBIOS 机型与 BIOS 版本检查，界面显示当前设备；ACPI HWMI 实例优先使用 HWMI_0，并兼容 HWMI 与多个 HWMI_* 方法块。
+- 修复 DRB-P 切换 HUNTER 时风扇偏好读回不一致导致模式回滚；现在带重试恢复偏好，固件保留其他档位时仍保持 HUNTER 并显示实际读回。
+- 适配 DRB-P 风扇档位：按机型检测档位读回寄存器（DRB-P 使用 7/0B，DRA-XX 保持 7/0D）；仍不一致时写入五档学习并持久化“档位 → 固件读回值”映射，HUNTER 切换与手动档位按该映射校验与显示。
+- DTT 场景写入与 NVIDIA 频偏仍限已验证的 Core Ultra 5 125H / RTX 4060 配置，DRB-P 的 225H / 5060 配置不启用这两项。
+- HONOR MagicBook Pro 16 2025 (DRB-P / BIOS 3.04) added to platform adaptation; firmware modes, fans, charging, Fn, touchpad, microphone indicator, GPU switching, Histen audio and color entry points open after per-model and per-BIOS checks.
+- Firmware controls now check the SMBIOS model and BIOS version, and the UI shows the current device. ACPI HWMI instance matching prefers HWMI_0 and accepts HWMI or several HWMI_* method blocks.
+- Fixed HUNTER switching on DRB-P rolling back when the fan-preference readback differs; the preset is retried, and HUNTER stays active with the firmware-reported preset when the firmware keeps another one.
+- Adapted DRB-P fan presets: the readback register is detected per model (DRB-P uses 7/0B; DRA-XX keeps 7/0D). If the value still differs, all five presets are written once to learn and persist a level-to-readback map; HUNTER switching and manual presets verify and display through that map.
+- Scene DTT writes and NVIDIA offsets remain limited to the verified Core Ultra 5 125H / RTX 4060 configuration; the DRB-P 225H / 5060 configuration does not enable them.
+
 ## 0.14.5
 
 - 安装器自动检查 DRA-XX / TMA2024 的本机原厂 ICC 与 sRGB、P3 校准 XML，导入结果显示在安装完成页。
