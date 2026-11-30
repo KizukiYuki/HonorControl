@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.Runtime.InteropServices;
 using System.Web.Script.Serialization;
 using System.Collections.Generic;
+using HonorControl.Shared;
 
 internal static class HonorStandalone {
     const string IntelDll = @"C:\Windows\System32\ControlLib.dll";
@@ -142,13 +143,14 @@ internal static class HonorStandalone {
     static object FirmwareStatus() {
         var scope=new ManagementScope(@"\\.\root\wmi");scope.Options.EnablePrivileges=true;scope.Connect();
         using(var search=new ManagementObjectSearcher(scope,new ObjectQuery("SELECT * FROM OemWMIMethod"))) using(var all=search.Get()) {
-            var instances=all.Cast<ManagementObject>().Where(x=>(Convert.ToString(x["InstanceName"])??"").EndsWith("HWMI_0",StringComparison.OrdinalIgnoreCase)).ToArray();
-            if(instances.Length!=1)throw new InvalidOperationException("Expected exactly one HWMI_0.");
-            using(var input=instances[0].GetMethodParameters("OemWMIfun")) {
+            var methods=all.Cast<ManagementObject>().ToArray();
+            var method=HonorFirmware.SelectMethodInstance(methods);
+            if(method==null)throw new InvalidOperationException("No HONOR HWMI method instance was found. OemWMIMethod instances: "+HonorFirmware.DescribeMethodInstances(methods));
+            using(var input=method.GetMethodParameters("OemWMIfun")) {
                 byte[] command=new byte[64];command[0]=4;command[1]=14;input["u8Input"]=command;
-                using(var reply=instances[0].InvokeMethod("OemWMIfun",input,null)) {
+                using(var reply=method.InvokeMethod("OemWMIfun",input,null)) {
                     byte[] data=(byte[])reply["u8Output"];if(data.Length<2||data[0]!=0)throw new InvalidOperationException("Firmware read rejected.");
-                    return new {Backend="Windows ACPI WMI",ModeCode=data[1],Mode=data[1]==0?"Smart":data[1]==1?"Performance":data[1]==3?"HUNTER":"Unknown",ReadOnly=true};
+                    return new {Backend="Windows ACPI WMI",FirmwareInstance=Convert.ToString(method["InstanceName"]),ModeCode=data[1],Mode=data[1]==0?"Smart":data[1]==1?"Performance":data[1]==3?"HUNTER":"Unknown",ReadOnly=true};
                 }
             }
         }

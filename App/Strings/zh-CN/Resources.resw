@@ -640,7 +640,7 @@
     <value>设备与支持范围</value>
   </data>
   <data name="Text195.Text" xml:space="preserve">
-    <value>固件写入限定当前机型与 BIOS。色彩调整适用于当前内屏的 SDR 输出。</value>
+    <value>固件写入限定已验证机型与 BIOS（DRA-XX 1.13 / DRB-P 3.04）。色彩调整适用于当前内屏的 SDR 输出。</value>
   </data>
   <data name="Text196.Text" xml:space="preserve">
     <value>最近操作</value>
@@ -691,7 +691,7 @@
     <value>支持范围</value>
   </data>
   <data name="Text212.Text" xml:space="preserve">
-    <value>已验证 DRA-XX / BIOS 1.13。色彩依赖本机校准数据，空间音频和拾音依赖已安装的音频驱动。</value>
+    <value>已验证 DRA-XX（BIOS 1.13）与 DRB-P（BIOS 3.04），DTT 场景写入与显卡频偏按机型开放。色彩依赖本机校准数据，空间音频和拾音依赖已安装的音频驱动。</value>
   </data>
   <data name="Text213.Text" xml:space="preserve">
     <value>未覆盖核显锁频、后台 CPU 硬配额及游戏配置修改；电池策略、多网络叠加、HDR 和外接多屏尚未全面验证。</value>

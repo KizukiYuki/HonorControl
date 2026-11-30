@@ -9,11 +9,14 @@ New-Item -ItemType Directory -Path $backendPath -Force|Out-Null
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $sources=@('HonorStandalone.cs','HonorFirmware.cs','WindowsColor.cs','ColorWatcher.cs','DisplayEffects.cs','BrightnessRhythm.cs','DttPolicy.cs','NvidiaBoost.cs')|ForEach-Object{Join-Path $PSScriptRoot ('BackendSource\'+$_)}
 $sources+=Join-Path $PSScriptRoot 'Shared\DiagnosticLog.cs'
+$sources+=Join-Path $PSScriptRoot 'Shared\PlatformProfile.cs'
+$sources+=Join-Path $PSScriptRoot 'Shared\FanProfile.cs'
 & $compiler /nologo /platform:x64 /optimize+ /r:System.Core.dll /r:System.Management.dll /r:System.Web.Extensions.dll ('/out:'+(Join-Path $backendPath 'HonorStandalone.exe')) @sources
 if($LASTEXITCODE -ne 0){throw 'Backend compilation failed.'}
 & $compiler /nologo /target:winexe /platform:x64 /optimize+ /r:System.Core.dll /r:System.Management.dll ('/out:'+(Join-Path $backendPath 'HonorColorWatcher.exe')) (Join-Path $PSScriptRoot 'BackendSource\ColorWatcher.cs') (Join-Path $PSScriptRoot 'BackendSource\ColorWatcherHost.cs') (Join-Path $PSScriptRoot 'BackendSource\BrightnessRhythm.cs') (Join-Path $PSScriptRoot 'Shared\DiagnosticLog.cs')
 if($LASTEXITCODE -ne 0){throw 'Color watcher compilation failed.'}
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BackendSource\DraPolicies.tsv') -Destination $backendPath -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'BackendSource\DrbPolicies.tsv') -Destination $backendPath -Force
 if(-not $WithoutCalibration){
     foreach($pattern in @('*.icc','*.lut','calibration-info.json')){Get-ChildItem -Path (Join-Path $CalibrationDirectory $pattern) -File -ErrorAction SilentlyContinue | Copy-Item -Destination $backendPath -Force}
 }
