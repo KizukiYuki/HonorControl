@@ -110,26 +110,22 @@ internal static class HonorFirmware {
         }
         private const int IconKeysFirst = 1, StandardFKeysFirst = 2;
         public object KeyboardSnapshot(){CheckPlatform();int value=Call(4,6,0)[1];if(value!=IconKeysFirst&&value!=StandardFKeysFirst)throw new InvalidOperationException("Unknown Fn keyboard state.");return new{FnStateCode=value,StandardFKeys=value==StandardFKeysFirst};}
+        // The Fn row is written only when the user changes it here. This build no
+        // longer keeps a saved default and re-applies it at sign-in: that write ran
+        // on every start and silently undid an Fn tap the user had just made, so the
+        // firmware state stayed pinned to a stale choice. The app now reports the
+        // firmware state instead of imposing one.
         public object KeyboardMode(string command){
             CheckPlatform();
-            string preference=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"HonorControl","DeviceState","keyboard-mode.txt");
             int value=command=="keyboard-fkeys"?StandardFKeysFirst:command=="keyboard-icons"?IconKeysFirst:0;
-            if(command=="keyboard-restore-preference"){
-                if(!File.Exists(preference))return KeyboardSnapshot();
-                // The saved value is the physical firmware mode, including settings from older versions.
-                if(!Int32.TryParse(File.ReadAllText(preference).Trim(),out value)||(value!=1&&value!=2))throw new InvalidDataException("Invalid keyboard mode preference.");
-            }
             if(value!=1&&value!=2)throw new ArgumentException("Unknown Fn keyboard mode.");
             int original=Call(4,6,0)[1];if(original!=1&&original!=2)throw new InvalidOperationException("Unknown original Fn keyboard state.");
-            if(command=="keyboard-restore-preference"&&value==original)return KeyboardSnapshot();
+            if(value==original)return KeyboardSnapshot();
             try{
                 Call(4,7,(byte)value);
                 for(int attempt=0;attempt<10;attempt++){
                     Thread.Sleep(80);
-                    if(Call(4,6,0)[1]==value){
-                        if(command!="keyboard-restore-preference"){Directory.CreateDirectory(Path.GetDirectoryName(preference));File.WriteAllText(preference,value.ToString());}
-                        return KeyboardSnapshot();
-                    }
+                    if(Call(4,6,0)[1]==value)return KeyboardSnapshot();
                 }
                 throw new InvalidOperationException("Fn keyboard mode readback did not match.");
             }catch{Call(4,7,(byte)original);throw;}

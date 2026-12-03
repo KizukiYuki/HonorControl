@@ -15,19 +15,19 @@ Independent WinUI 3 device controls for **HONOR MagicBook Pro 16 DRA-XX / BIOS 1
 - Smart, Performance and HUNTER modes; five HUNTER fan presets; firmware mode, level, temperature and RPM readback.
 - Automatic performance retains a recognized game across focus changes, with a 45-second grace period when processes disappear. Successful manual changes disable automatic mode.
 - OS Turbo coordinates Windows EPP, Intel DTT PL1 requests, EPO, fan tables and NVIDIA offsets. Process scheduling provides HighQoS / EcoQoS and selected game affinity rules. Changes have recovery journals.
-- Discrete-GPU power policy, charging thresholds, internal refresh rate selection, hardware gamut LUT plus ICC, SDR display effects and cyclic brightness.
+- GPU policy follows the performance mode: Smart selects integrated graphics and HUNTER selects both GPUs, while switching to Performance leaves the current GPU mode unchanged. Separate dual-GPU, integrated-only and automatic-by-power policies remain available; switching waits for GPU idle and respects GPU use. Forced integrated switching still asks for confirmation. Charging thresholds, internal refresh rate selection, native plus 12 gamut modes (sRGB / P3 / P3-D65 / P3-DCI / P3-D50 / HDTV / SDTV / photo printing / game / MagicP3) with hardware LUTs and ICC, SDR display effects and cyclic brightness are also covered.
 - Histen speaker / headphone spatial audio presets and single-person, group and ambient microphone pickup (Fortemedia on DRA-XX, the Realtek Audio Universal Service on DRB-P; available modes depend on the array driver).
-- Fn+P, Fn+R, saved F1–F12 defaults, customizable alternative shortcuts and function-specific notifications. Brightness and volume remain with Windows.
+- Fn+P, Fn+R, live F1–F12 behavior (nothing written at start), customizable alternative shortcuts and function-specific notifications. Brightness and volume remain with Windows.
 - Outbound DSCP priorities, background upload limits, saved WLAN selection / reconnection and an internal parallel downloader.
-- Program Files installation, sign-in startup, tray operation, background recovery, tutorial, changelog and About page.
+- A Home overview with an editable card layout, Program Files installation, sign-in startup, tray operation, background recovery, tutorial, changelog and About page.
 
 ## Install
 
-Download `HonorControl-0.16.5-Setup-x64.exe` from [Releases](https://github.com/wzk112/HonorControl/releases), double-click it and approve UAC once. The installer handles files, the Start menu and sign-in tasks. No manual PowerShell step is required.
+Download `HonorControl-0.16.7-Setup-x64.exe` from [Releases](https://github.com/wzk112/HonorControl/releases), double-click it and approve UAC once. The installer handles files, the Start menu and sign-in tasks. No manual PowerShell step is required.
 
 The target is `C:\Program Files\HonorControl` with two sign-in tasks, `HonorControl.Agent` and `HonorControl.UI`. Start from the Start menu. Closing the window keeps the tray active. Exiting from the tray pauses until next sign-in or manual launch. Upgrades preserve preferences.
 
-Setup can import factory ICC and LUT data from the Windows color directory on DRA-XX and DRB-P systems. Automatic import requires the verified TMA2024 internal panel and a complete set of files matching the device serial number. If files are missing or the panel has been replaced, use `Import-Calibration.ps1` with a backup for that physical panel. Public packages omit OEM DLLs, drivers and calibration data.
+Setup can import factory ICC and LUT data from the Windows color directory on DRA-XX and DRB-P systems. Automatic import requires the verified TMA2024 internal panel and a complete set of files matching the device serial number. If files are missing or the panel has been replaced, use `Import-Calibration.ps1` with a backup for that physical panel. Public packages omit OEM DLLs, drivers and calibration data; a private build embeds the device calibration in the backend so every color mode is available after installation.
 
 Uninstall HONOR PC Manager, separate OSD, HUNTERCAMP, Magic Animation and YOYO software if replacing their controls. Keep Intel, NVIDIA, Realtek, Fortemedia, Histen, ACPI and other hardware drivers, audio services and calibration folders. The cleanup script previews its exact scope by default and only applies with `-Apply`. See the [migration guide](INSTALL.en-US.md).
 
@@ -53,7 +53,7 @@ Windows x64, .NET 8 SDK and Windows desktop build prerequisites:
 .\Build.ps1 -OutputDirectory .\artifacts\HonorControl -WithoutCalibration
 ```
 
-`App` contains WinUI, `Broker` the privileged allowlisted commands and controllers, `Shared` the protocol / scene tables, and `BackendSource` the installed-driver interfaces. Output includes .NET and Windows App SDK runtimes. Supply local calibration with `-CalibrationDirectory` in a fresh output directory, or import it into an extracted package.
+`App` contains WinUI, `Broker` the privileged allowlisted commands and controllers, `Shared` the protocol / scene tables, and `BackendSource` the installed-driver interfaces. Output includes .NET and Windows App SDK runtimes. When `BackendSource\Calibration` (a git-ignored `modes.tsv`, `mode-*.lut` and ICC set) exists, `Build.ps1` embeds the device calibration in `HonorStandalone.exe`; `-WithoutCalibration` produces a public package without it. Supply local calibration with `-CalibrationDirectory` in a fresh output directory, or import it into an extracted package.
 
 Preferences, logs and recovery records stay in `%LOCALAPPDATA%\HonorControl`. There is no automatic log upload or update check. Documentation links open a browser; network features access the network when used. Personal state, user SIDs, registry / recovery backups, OEM binaries and calibration data are excluded from the repository. Dependencies retain their own licenses; see [third-party notices](THIRD-PARTY-NOTICES.md).
 

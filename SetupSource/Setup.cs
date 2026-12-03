@@ -14,13 +14,13 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Honor Control Setup")]
 [assembly: AssemblyProduct("Honor Control")]
-[assembly: AssemblyVersion("0.16.5.0")]
-[assembly: AssemblyFileVersion("0.16.5.0")]
+[assembly: AssemblyVersion("0.16.7.0")]
+[assembly: AssemblyFileVersion("0.16.7.0")]
 [assembly: AssemblyCopyright("Copyright 2026 wzk112")]
 
 internal static class SetupProgram
 {
-    internal const string Version = "0.16.5";
+    internal const string Version = "0.16.7";
 #if UNINSTALL
     internal static readonly bool Uninstall = true;
 #else
@@ -181,6 +181,8 @@ internal sealed class SetupForm : Form
                 notes.Text = TextFor("已自动导入本机原厂 ICC 和 LUT。打开应用后，可在「显示与色彩」选择色彩模式。", "Local factory ICC and LUT data was imported. Open Display and color to choose a color mode.");
             else if (calibrationResult == "Existing")
                 notes.Text = TextFor("已保留本机现有的 ICC 和 LUT。打开应用后，可在「显示与色彩」选择色彩模式。", "Your existing ICC and LUT data is available. Open Display and color to choose a color mode.");
+            else if (calibrationResult == "BuiltIn")
+                notes.Text = TextFor("已注册程序内置的本机色彩校准。打开应用后，可在「显示与色彩」从原生与全部色域模式中选择。", "The device calibration embedded in the app was registered. Open Display and color to pick Native or any gamut mode.");
             else if (calibrationResult == "ProfileInstallFailed")
                 notes.Text = TextFor("应用已安装。Windows 未能注册 ICC 配置。请在「设置与记录」中使用「安装 / 检查 ICC」。", "The app is installed. Windows could not register the ICC profiles. Use Install / check ICC in Settings and logs.");
             else

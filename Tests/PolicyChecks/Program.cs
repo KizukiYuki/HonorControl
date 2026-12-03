@@ -118,13 +118,14 @@ if (args is ["manual-performance"])
     return;
 }
 var gpu = new GpuController(Hardware);
+string gpuConfig = Path.Combine(RuntimeIdentity.UserState, "gpu-mode.txt");
 bool rejected = false;
 try { await gpu.ConfigureAsync("integrated"); } catch (InvalidOperationException) { rejected = true; }
 Require(rejected && gpuState == 1, "HUNTER integrated-only guard failed.");
 mode = 0;
 await gpu.ConfigureAsync("integrated");
 Require(gpuState == 1, "GPU was disabled before the idle grace period.");
-await Task.Delay(31000);
+await Task.Delay(11000);
 await gpu.ReadAsync();
 Require(gpuState == 0 && File.Exists(Path.Combine(RuntimeIdentity.UserState, "gpu-restore.flag")), "GPU idle transition was not journaled.");
 await gpu.ConfigureAsync("disabled");
@@ -138,11 +139,18 @@ Require(PerformanceController.SelectMode(17, true, true, true) == 0, "Battery sa
 
 mode = 1;
 File.WriteAllText(Path.Combine(RuntimeIdentity.UserState, "auto-performance-restore.json"), "{\"Original\":3,\"Fan\":5,\"Applied\":1}");
-var performance = new PerformanceController(Hardware);
+var performance = new PerformanceController(Hardware, firmwareMode => gpu.AlignWithModeAsync(firmwareMode));
 using var stop = new CancellationTokenSource(300);
 try { await performance.RunAsync(stop.Token); } catch (OperationCanceledException) { }
 Require(mode == 3 && fan == 5 && !File.Exists(Path.Combine(RuntimeIdentity.UserState, "auto-performance-restore.json")), "Interrupted automatic performance recovery failed.");
+Require(File.ReadAllText(gpuConfig).Trim() == "dual", "Restoring HUNTER did not select both GPUs.");
 await performance.ApplyManualAsync("firmware-smart");
+Require(File.ReadAllText(gpuConfig).Trim() == "integrated", "Smart mode did not select integrated graphics.");
+await performance.ApplyManualAsync("firmware-performance");
+Require(File.ReadAllText(gpuConfig).Trim() == "integrated", "Performance mode changed the GPU policy.");
+await gpu.ConfigureAsync("dual");
+await performance.ApplyManualAsync("firmware-performance");
+Require(File.ReadAllText(gpuConfig).Trim() == "dual", "Performance mode changed an explicit dual-GPU policy.");
 Require(MicScene.TryCommand("mic-single", out int micSingle) && micSingle == MicScene.Single, "Single-person pickup mapping failed.");
 Require(MicScene.TryCommand("mic-group", out int micGroup) && micGroup == MicScene.Group, "Group pickup mapping failed.");
 Require(MicScene.TryCommand("mic-ambient", out int micAmbient) && micAmbient == MicScene.Ambient, "Ambient pickup mapping failed.");
